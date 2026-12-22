@@ -10,7 +10,6 @@ import inventoryRouter from './routes/inventory.js';
 import ordersRouter from './routes/orders.js';
 import analyticsRouter from './routes/analytics.js';
 import paymentsRouter from './routes/payments.js';
-import authRouter from './routes/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -50,7 +49,6 @@ app.use('/api/inventory', inventoryRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/analytics', analyticsRouter);
 app.use('/api/payments', paymentsRouter);
-app.use('/api/auth', authRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'API route not found' });
