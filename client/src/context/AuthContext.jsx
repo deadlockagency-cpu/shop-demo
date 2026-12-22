@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { apiRequest } from '../lib/api';
 
 const AuthContext = createContext(null);
 
@@ -75,20 +76,11 @@ export function AuthProvider({ children }) {
   };
 
   const signUp = async ({ email, password, fullName, phone, address }) => {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin,
-        data: {
-          full_name: fullName || '',
-          phone: phone || '',
-          address: address || '',
-        },
-      },
+    await apiRequest('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, fullName, phone, address }),
     });
-    if (error) throw error;
-    return data;
+    return signIn(email.trim(), password);
   };
 
   const signOut = async () => {
