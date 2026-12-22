@@ -2,6 +2,7 @@
   "name": "unified-omnichannel-retail",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Unified Omnichannel E-Commerce, Inventory & Offline POS Billing System",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
