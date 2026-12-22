@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "npm --prefix client install && npm --prefix server install && npm --prefix client run build",
+  "buildCommand": "npm --prefix client install --no-fund --loglevel=error && npm --prefix server install --no-fund --loglevel=error && npm --prefix client run build",
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.js": {
