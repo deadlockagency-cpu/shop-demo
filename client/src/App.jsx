@@ -15,6 +15,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import AccountPage from './pages/AccountPage';
 import PosTerminalPage from './pages/PosTerminalPage';
 import OnlineOrdersPage from './pages/OnlineOrdersPage';
 
@@ -61,6 +62,14 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <MyOrdersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/account"
+                  element={
+                    <ProtectedRoute>
+                      <AccountPage />
                     </ProtectedRoute>
                   }
                 />

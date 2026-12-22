@@ -194,8 +194,9 @@ export default function Navbar() {
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Link
-                to={isAdmin ? '/admin' : isStaff ? '/pos' : '/my-orders'}
-                className="hidden sm:flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                to="/account"
+                title="View & Edit Profile"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
                 <User className="h-3.5 w-3.5 text-slate-500" />
                 <span className="max-w-[120px] truncate">
