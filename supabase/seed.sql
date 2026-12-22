@@ -1,0 +1,257 @@
+-- ============================================================================
+-- Comprehensive Seed Data (INR Pricing, All Stock & Category Cases)
+-- Run after schema.sql in the Supabase SQL Editor
+-- ============================================================================
+
+INSERT INTO public.categories (name, slug) VALUES
+  ('Electronics', 'electronics'),
+  ('Home & Living', 'home-living'),
+  ('Stationery & Office', 'stationery-office'),
+  ('Groceries & Pantry', 'groceries-pantry'),
+  ('Apparel & Accessories', 'apparel-accessories'),
+  ('Personal Care & Wellness', 'personal-care-wellness')
+ON CONFLICT (slug) DO NOTHING;
+
+WITH cat AS (
+  SELECT id, slug FROM public.categories
+)
+INSERT INTO public.products (
+  sku,
+  barcode,
+  name,
+  description,
+  category_id,
+  price,
+  cost_price,
+  tax_rate,
+  stock_quantity,
+  low_stock_threshold,
+  image_url,
+  is_active
+)
+VALUES
+  (
+    'ELEC-1001',
+    '8901001000011',
+    'Wireless Mechanical Keyboard',
+    'Compact 75% hot-swappable mechanical keyboard with tactile switches and USB-C charging.',
+    (SELECT id FROM cat WHERE slug = 'electronics'),
+    4499.00,
+    2750.00,
+    18.00,
+    28,
+    5,
+    'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'ELEC-1002',
+    '8901001000028',
+    'Precision Ergonomic Mouse',
+    'Lightweight wireless optical mouse with silent clicks and multi-device Bluetooth pairing.',
+    (SELECT id FROM cat WHERE slug = 'electronics'),
+    1899.00,
+    1050.00,
+    18.00,
+    4,
+    5,
+    'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'ELEC-1003',
+    '8901001000035',
+    'USB-C 7-in-1 Hub',
+    'Aluminum multiport adapter with 4K HDMI, 100W PD pass-through, SD/TF reader, and USB 3.0.',
+    (SELECT id FROM cat WHERE slug = 'electronics'),
+    2199.00,
+    1200.00,
+    18.00,
+    22,
+    5,
+    'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'ELEC-1004',
+    '8901001000042',
+    'Noise-Cancelling Desk Headset',
+    'Wired & Bluetooth over-ear headset with crystal-clear boom mic for calls and focus.',
+    (SELECT id FROM cat WHERE slug = 'electronics'),
+    3299.00,
+    1850.00,
+    18.00,
+    0,
+    5,
+    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'HOME-2001',
+    '8901002000018',
+    'Minimalist Ceramic Pour-Over Set',
+    'Hand-glazed stoneware coffee dripper and matching carafe for clean daily brewing.',
+    (SELECT id FROM cat WHERE slug = 'home-living'),
+    1650.00,
+    820.00,
+    12.00,
+    19,
+    4,
+    'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'HOME-2002',
+    '8901002000025',
+    'Matte Insulated Water Bottle (750ml)',
+    'Double-wall vacuum insulated stainless steel bottle keeping drinks cold for 24 hours.',
+    (SELECT id FROM cat WHERE slug = 'home-living'),
+    999.00,
+    480.00,
+    12.00,
+    36,
+    6,
+    'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'HOME-2003',
+    '8901002000032',
+    'Soy Wax Sandalwood Candle',
+    'Hand-poured natural soy candle with warm cedarwood and Mysore sandalwood notes.',
+    (SELECT id FROM cat WHERE slug = 'home-living'),
+    699.00,
+    290.00,
+    12.00,
+    3,
+    5,
+    'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'STAT-3001',
+    '8901003000015',
+    'A5 Dot-Grid Hardcover Notebook',
+    '192-page 120gsm acid-free ivory paper notebook with lay-flat binding and ribbon marker.',
+    (SELECT id FROM cat WHERE slug = 'stationery-office'),
+    499.00,
+    210.00,
+    5.00,
+    48,
+    8,
+    'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'STAT-3002',
+    '8901003000022',
+    'Machined Brass Rollerball Pen',
+    'Balanced solid brass pen with smooth ceramic rollerball refill.',
+    (SELECT id FROM cat WHERE slug = 'stationery-office'),
+    1250.00,
+    540.00,
+    5.00,
+    2,
+    5,
+    'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'STAT-3003',
+    '8901003000039',
+    'Aluminum Laptop Riser Stand',
+    'Foldable anodized aluminum desk stand for ergonomic eye-level posture.',
+    (SELECT id FROM cat WHERE slug = 'stationery-office'),
+    1499.00,
+    720.00,
+    18.00,
+    14,
+    4,
+    'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'GROC-4001',
+    '8901004000012',
+    'Coorg Single-Origin Arabica Beans (250g)',
+    'Medium-roast washed Chikmagalur/Coorg beans with notes of caramel and dark cocoa.',
+    (SELECT id FROM cat WHERE slug = 'groceries-pantry'),
+    649.00,
+    340.00,
+    5.00,
+    34,
+    6,
+    'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'GROC-4002',
+    '8901004000029',
+    'Ceremonial Matcha Tin (50g)',
+    'First-harvest stone-ground matcha green tea powder in an airtight tin.',
+    (SELECT id FROM cat WHERE slug = 'groceries-pantry'),
+    1199.00,
+    620.00,
+    5.00,
+    0,
+    5,
+    'https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'APPR-5001',
+    '8901005000019',
+    'Heavyweight Organic Cotton Tote',
+    '16oz natural canvas everyday tote with reinforced stitching and interior key pocket.',
+    (SELECT id FROM cat WHERE slug = 'apparel-accessories'),
+    799.00,
+    330.00,
+    5.00,
+    25,
+    5,
+    'https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'APPR-5002',
+    '8901005000026',
+    'Minimalist Canvas Everyday Cap',
+    'Breathable 100% cotton twill 6-panel cap with brushed metal buckle strap.',
+    (SELECT id FROM cat WHERE slug = 'apparel-accessories'),
+    599.00,
+    240.00,
+    5.00,
+    18,
+    5,
+    'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'CARE-6001',
+    '8901006000016',
+    'Cold-Pressed Rosemary Hair & Scalp Oil',
+    'Pure botanical blend with rosemary, jojoba, and sweet almond oil (100ml).',
+    (SELECT id FROM cat WHERE slug = 'personal-care-wellness'),
+    549.00,
+    220.00,
+    12.00,
+    26,
+    5,
+    'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80',
+    true
+  ),
+  (
+    'CARE-6002',
+    '8901006000023',
+    'Seasonal Gift Hamper (Archived)',
+    'Limited-edition festive box (hidden from storefront to test inactive product state).',
+    (SELECT id FROM cat WHERE slug = 'personal-care-wellness'),
+    2499.00,
+    1200.00,
+    12.00,
+    10,
+    3,
+    null,
+    false
+  )
+ON CONFLICT (sku) DO NOTHING;
