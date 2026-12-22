@@ -18,7 +18,19 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const allowed = (process.env.CLIENT_URL || 'http://localhost:5173')
+        .split(',')
+        .map((s) => s.trim());
+      if (
+        allowed.includes(origin) ||
+        (process.env.VERCEL && origin.endsWith('.vercel.app'))
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );
